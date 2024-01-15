@@ -1,0 +1,26 @@
+services:
+  server:
+    build:
+      context: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src:/app
+    depends_on:
+      ui:
+        condition: service_healthy
+    entrypoint: poetry run uvicorn server:app --host 0.0.0.0 --reload
+
+  ui:
+    image: node:lts
+    user: "${UID}:${GID}"
+    ports:
+      - "1234:1234"
+    volumes:
+      - ./src/ui:/app
+    working_dir: /app
+    healthcheck:
+      test: "ls dist"
+      timeout: 30s
+      interval: 10s
+    entrypoint: npm run watch
