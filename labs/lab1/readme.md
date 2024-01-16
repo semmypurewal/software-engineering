@@ -45,6 +45,14 @@ $ docker --help
 If you see the help output, you're ready to go. If you don't you'll
 probably have to configure your path.
 
+## Set up your Github SSH Keys
+
+To clone, the repository you'll have to use ssh, which means you'll
+need to share your SSH public key with Github. Github has [a great
+guide on how to do
+this](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account),
+but do let me know if you run into any issues.
+
 ## Clone Your Forked Repository
 
 Make sure the Git CLI is installed on your machine. You can confirm that by running
@@ -60,7 +68,7 @@ line from above).
 Once you have git installed, you'll want to clone your forked repository.
 
 ```
-$ git clone https://github.com/[YOUR USER NAME]/software-engineering.git
+$ git clone git@github.com:[YOUR USER NAME]/software-engineering.git
 ```
 
 This should pull down the repository in your current directory. You
