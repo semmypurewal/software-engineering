@@ -114,6 +114,25 @@ UID=1028  # use the result from the previous commands
 GID=1001  # use the result from the previous commands
 ```
 
+## Create a Branch for Your Work
+
+This will create a branch in the forked version of your repository so you can work.
+
+```
+$ git checkout -b my_lab1_work
+Switched to a new branch 'my_lab1_work'
+$ git push origin my_lab1_work
+Total 0 (delta 0), reused 0 (delta 0), pack-reused 0
+remote:
+remote: Create a pull request for 'my_lab1_work' on GitHub by visiting:
+remote:      https://github.com/semmypurewal/software-engineering/pull/new/my_lab1_work
+remote:
+To github.com:semmypurewal/software-engineering.git
+ * [new branch]      my_lab1_work -> my_lab1_work
+```
+
+Now you can work in this branch while keeping your fork synced.
+
 ## Run the App
 
 Now you're ready to start the lab!
