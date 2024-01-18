@@ -43,7 +43,7 @@ it as follows:
 ```
 
 2. Edit the `compose.yaml` file to remove all references to the `env`
-file. Specifically, change:
+file and the `user`. Specifically, change:
 
 ```yaml
 services:
@@ -76,7 +76,7 @@ services:
     entrypoint: npm run watch
 ```
 
-to look like this (there are two lines removed):
+to look like this (there are three lines removed):
 
 ```yaml
 services:
@@ -94,7 +94,6 @@ services:
 
   ui:
     image: node:lts
-    user: "${UID}:${GID}"
     ports:
       - "1234:1234"
     volumes:
