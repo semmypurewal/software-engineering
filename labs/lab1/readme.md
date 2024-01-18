@@ -42,8 +42,8 @@ Once it is installed, you should be able to open a terminal/shell prompt and typ
 $ docker --help
 ```
 
-If you see the help output, you're ready to go. If you don't you'll
-probably have to configure your path.
+If you see the help output, you're ready to go. If you're in Windows
+10 and see that the command is not found, check the [FAQ](faq.md).
 
 ## Set up your Github SSH Keys
 
@@ -52,6 +52,27 @@ need to share your SSH public key with Github. Github has [a great
 guide on how to do
 this](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account),
 but do let me know if you run into any issues.
+
+This is essentially two steps.
+
+1. Create a new ssh key (unless you want to reuse an existing one)
+
+```
+$ ssh-keygen -t ed25519 -C "your_email@example.com"
+```
+
+2. Copy the contents of the key file and paste it into the Github settings.
+
+```
+$ cat ~/.ssh/id_ed25519.pub
+[ ... REDACTED ... ]
+```
+
+You can now cut and paste the REDACTED part into your github account. If you're on a Mac, you can use `pbcopy` to automatically copy it to your clipboard:
+
+```
+$ cat ~/.ssh/id_ed25519.pub | pbcopy
+```
 
 ## Clone Your Forked Repository
 
@@ -62,8 +83,7 @@ $ git --help
 ```
 
 If you see the help output, you're ready to go. If you don't you'll
-probably have to configure your path. (And, yes, I cut and paste that
-line from above).
+probably have to configure your path.
 
 Once you have git installed, you'll want to clone your forked repository.
 
@@ -80,38 +100,7 @@ $ cd software-engineering
 
 ## Set Up Your `.env` File
 
-Note: I have only tested this in linux. If it doesn't work for you,
-let me know ASAP. This shouldn't be required to complete the lab, but
-it will make your life easier in various ways.
-
-Go into the lab1 directory.
-
-```
-$ cd labs/lab1
-```
-
-Copy the `.env.EXAMPLE` file.
-
-```
-$ cp .env.EXAMPLE .env
-```
-
-Now we need to find your user id and group id. Run the following
-commands:
-
-```
-$ id -u
-1028
-$ id -g
-1001
-```
-
-Now edit your `.env` file. You'll need to update it with the previous
-values so it looks something like this:
-
-```
-UID=1028  # use the result from the previous commands
-GID=1001  # use the result from the previous commands
+NOTE: This was removed. Don't do this anymore. See the [FAQ](faq.md).
 ```
 
 ## Create a Branch for Your Work
@@ -165,8 +154,58 @@ real deck as possible).
 
 ## Submission
 
-Commit and push your changes to your fork, and create a pull request
-to the original repository.
+If you had trouble getting your environment set up and left class
+without seeing cards on the screen, then follow the "Alternate
+Submission" instructions below.
+
+If you saw cards on the screen, then get your code working as best as
+you can and do the following. Start by committing your code to your
+local git branch and push your changes to your fork.
+
+See the changes you made with one of the following subcommands. The
+`diff` subcommmand will show all changes across files, while the
+`status` command will show the files that have changed in red.
+
+```
+$ git diff
+```
+
+```
+$ git status
+```
+
+Now add your changes to Git's "staging" area. You can add all of the
+changes with `.` or you can add files one by one by calling this
+multiple times with the name of the files instead of the `.`.
+
+```
+$ git add .
+```
+
+You can see that things were correctly added to the staging area by
+running the `status` subcommand again.
+
+```
+$ git status
+```
+
+Now commit with a meaningful commit message.
+
+```
+$ git commit -m "moved everything to the client"
+```
+
+You can repeat this process for multiple changes, so you may have more
+than one commit.
+
+Now push to your branch to your fork. Notice that `my_lab1_work` is
+whatever you called your branch above.
+
+```
+$ git push origin my_lab1_work
+```
+
+Once it's there, you can go to the github GUI and create a pull request!
 
 In the pull request description answer the following questions.
 
@@ -176,4 +215,10 @@ In the pull request description answer the following questions.
 4. What are some problems with this software architecture?
 5. What did you learn?
 
+## Alternate Submission
 
+If you left class on Thursday without seeing cards on the screen, then
+you'll need to /at minimum/ get those cards showing up and upload a
+screenshot that shows they are working to the Moodle Lab submission
+page. Let me or Sarah know if you get stuck so that you don't fall
+behind for Lab 2!
