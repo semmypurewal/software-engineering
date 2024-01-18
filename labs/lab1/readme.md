@@ -101,7 +101,6 @@ $ cd software-engineering
 ## Set Up Your `.env` File
 
 NOTE: This was removed. Don't do this anymore. See the [FAQ](faq.md).
-```
 
 ## Create a Branch for Your Work
 
