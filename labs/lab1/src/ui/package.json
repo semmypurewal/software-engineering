@@ -1,4 +1,5 @@
 {
+  "name": "app",
   "scripts": {
     "lint": "html-validate *.html && stylelint **/*.css && eslint *.js",
     "build": "npm install && parcel build index.html",
