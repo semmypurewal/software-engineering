@@ -9,12 +9,10 @@ services:
     depends_on:
       ui:
         condition: service_healthy
-    env_file: ".env"
     entrypoint: poetry run uvicorn server:app --host 0.0.0.0 --reload
 
   ui:
     image: node:lts
-    user: "${UID}:${GID}"
     ports:
       - "1234:1234"
     volumes:
@@ -24,5 +22,4 @@ services:
       test: "ls dist"
       timeout: 30s
       interval: 10s
-    env_file: ".env"
     entrypoint: npm run watch
