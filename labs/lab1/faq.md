@@ -1,5 +1,18 @@
 # Lab 1 FAQ
 
+## I'm having trouble running any commands (ssh-keygen, docker, etc) in Windows 10!
+
+You may not have completed the full installation for WSL. After
+running the install script, the first time you run WSL it should fully
+install your Ubuntu system. If it didn't, I think you can issue this
+command to resolve the issue:
+
+```
+$ wsl --install -d Ubuntu
+```
+
+This will complete your WSL installation by installing Ubuntu.
+
 ## I can't run `docker` commands in Windows 10!
 
 Assuming you have WSL2 and Docker Desktop installed correctly, the
