@@ -20,6 +20,6 @@ services:
     working_dir: /app
     healthcheck:
       test: "ls dist"
-      timeout: 30s
+      timeout: 60s
       interval: 10s
     entrypoint: npm run watch
