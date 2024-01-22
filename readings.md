@@ -1,5 +1,36 @@
 # Readings
 
+## Week of January 22
+
+This week we're going to talk about developer environments, and why a
+Unix environment is so popular among developers.
+
+* Have a conversation with [Chat GPT](https://chat.openai.com) about
+  Unix. This should be a _conversation_, not just a list of questions
+  and answers. Ask follow-up questions and ask for clarifications. At
+  the end of this conversation You should know the answers to the
+  following:
+    - What is Unix? How is it different from Linux?
+    - What makes an operating system a Unix Operating System?
+    - What are some examples of Unixes?
+    - What is WSL? Historically, what has been Microsoft's relationship with Unix?
+    - Why is Unix a popular environment for software developers?
+    - In what industries/spaces is Unix more popular? Is Windows ever a more common development platform?
+    - Is MacOS a Unix Operating System? What's the history there?
+
+* Watch [this video](https://www.youtube.com/watch?v=H2gvHxC9gFY) on
+  VS Code. Enjoy it and try not to cringe too much.
+
+* Watch [this video](https://www.youtube.com/watch?v=D4YTJ2W5q4Y) on
+  Vim.
+
+* Find two more videos of your choice relating to setting up your
+  developer environment. Consider the following topics:
+    - VS Code
+    - Bash Scripting
+    - Linux
+    - Mechanical Keyboards
+
 ## Week of January 15th
 
 This week we're going to talk about our class and Software Engineering in general.
