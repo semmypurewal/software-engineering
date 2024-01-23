@@ -162,7 +162,10 @@ folders in your home directory including hidden files (use ls
 `readme.md` (use `cat`)
 2. Inspect the file using some of the other read commands (e.g.,
 `less`, `head`, `tail`, `wc`).<br>
-***Pro-tip:*** For `less`, `head`,
+3. What does the `wc` command do? Can you use it to count the number
+of lines in a file, instead of the number of words? Try running `man
+wc` to find out!
+***Pro-tip:*** For `less`, `head`, `man`
 and `tail`, use the space bar to scroll down, and “q” to quit
 
 ### Write
