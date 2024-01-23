@@ -334,18 +334,31 @@ Complete the following from memory (as best as you can).
 **NOTE: These are not on Arden, they are on your local machine**
 
 1. Navigate to the `software-engineering` directory.
-2. Pull the latest changes `git pull origin main`
-3. Navigate to the lab2 directory.
-4. Copy the `.env.EXAMPLE` file to a new file called `.env`
-5. Edit the `.env` file as described in the comments
-6. Run `docker compose` and see if you have any success.
-7. Assuming everything works, create a screenshot of the poker hand
-and put it in the `lab2` directory.
+2. Check out main (`git checkout main`)*
+3. Pull the latest changes `git pull origin main`
+4. Navigate to the lab2 directory.
+5. Check out a new branch (`git checkout -b my_lab2_work`)
+6. Copy the `.env.EXAMPLE` file to a new file called `.env`
+7. Edit the `.env` file as described in the comments
+8. Run `docker compose` and see if you have any success.
+9. Assuming everything works, create a screenshot of the poker hand
+and save it in the `lab2` directory.
+
+* if git won't let you check out main, you may need to stash or commit
+  your local changes first
 
 ## Submission
 
-We'll submit this lab as a pull request again. First, navigate to the
-`software-engineering` directory. Let's use git to see what's changed.
+Now we have a problem. Our `answers.md` file is on arden, and our
+screenshot.png is on our local machine. How can we get `answers.md` to
+our local machine for submission? Ask Chat GPT how to use the `scp`
+command to copy a remote file to a local computer over SSH, and copy
+your `answers.md` file to your the `lab2` directory of your local
+machine.
+
+Once that's done, we'll submit this lab as a pull request
+again. First, navigate to the `software-engineering` directory. Let's
+use git to see what's changed.
 
 ```
 $ git status
@@ -417,3 +430,6 @@ Notice that github gives you a url that you can use to set up a pull request. Cl
 * Make sure you can ssh into another server.
 * Make sure your VS code editor is set up.
 * Make sure you know how to open, edit, save, and exit either vim or emacs.
+* If you have additional time, play around with the poker program some
+  more and see how far you can get to a reasonable solution, given
+  what we talked about in class on Tuesday.
