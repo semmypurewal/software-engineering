@@ -111,12 +111,22 @@ $ git clone git@github.com:[your github userid]/software-engineering.git
 ```
 
 You can confirm it's there by listing the contents of your current
-directory. While we're at it, let's configure git.
+directory. If this works, your ssh key is set up correctly!
+
+***Pro-Tip: You can set up passwordless authentication in arden with this cool trick***
+
+```
+$ ssh-copy-id [username]@arden.cs.unca.edu
+```
+
+While we're here, let's configure git by generating your `.gitconfig`.
 
 ```
 $ git config --global user.name "Your Name"
 $ git config --global user.email youremail@example.com
 ```
+
+You can see if you set it up correctly by catting out `~/.gitconfig`.
 
 Now let's experiment with the command line.
 
