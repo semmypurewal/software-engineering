@@ -1,5 +1,21 @@
 # Readings
 
+## Week of January 29
+
+This week we're going to talk about version control, specifically Git!
+
+* Software Engineering at Google
+  - [Chapter 16: Version Control and Branch Management](https://abseil.io/resources/swe-book/html/ch16.html)
+
+* Read the [History](https://en.wikipedia.org/wiki/Git#History)
+  section of the Wikipedia article on Git (including all subsections:
+  Naming, Characteristics, Data Structures, and References).
+
+* After you get through the lab, read the following sections of the [Pro Git](https://git-scm.com/book/en/v2) book:
+  - Chapter 2, sections 1, 2, 3, 4, 5
+  - Chapter 3, sections 1, 2, 3, 6
+
+
 ## Week of January 22
 
 This week we're going to talk about developer environments, and why a
