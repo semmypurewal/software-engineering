@@ -82,21 +82,21 @@ Can we fast-forward?
 
 ![image](feature_branch_main_ahead.png)
 
-Not exactly.
+Not immediately.
 
 ---
 ## Rebase
 
-![image](rebase.png)
-
-Create new commits since commits are immutable.
-
----
-## Rebase
-
-![image](rebase.png)
+![image](rebase-before-fast-forward.png)
 
 Reapply changes to create 3 new commits on top of D.
+
+---
+## Rebase
+
+![image](rebase.png)
+
+Then fast-forward.
 
 ---
 ## One More Option
