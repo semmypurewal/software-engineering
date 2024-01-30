@@ -140,8 +140,8 @@ $ git commit -m "add readme.md to the repository"
 What do you see? After you commit this, let's check the state of the
 repository. What do you see?
 
-Now that our repository has history, let's take a explore that
-history. To do that, we use the `log` subcommand.
+Now that our repository has history, let's explore that history. To do
+that, we use the `log` subcommand.
 
 ```
 $ git log
@@ -153,7 +153,9 @@ features that we'll want to use going forward, but for now let's just
 bask in the glory of the fact we've created a brand new git repository
 and made our first commit to it!
 
-Now let's modify our file.  Open `readme.md` and add a new problem.
+Now let's modify our file.  Open `readme.md` and add the following
+description of the first problem we are going to solve, and then save
+the file.
 
 ```
 1. Write a function that takes in a list of integers as an argument
@@ -223,24 +225,24 @@ instructions. We're going to follow the ones labeled "push an existing
 repository from the command line."
 
 Note that the second command is redundant since we already call our
-default branch `main`.
+default branch `main`. But let's go ahead and do it anyway.
 
 Once you push, reload the Github page in your browser, and you should
-see your readme file in all it's glory!
+see your readme file in all its glory!
 
-### Git is distributed
+### Git is Distributed
 
 What we've done is we've created a _copy_ of our repository on
 Github's servers. In Git, a copy of the repo living somewhere else is
 called a `remote`. Note that this doesn't mean that Github is the
-"source of truth" for our code, it just means that Github is just a
+"source of truth" for our code, it just means that Github is a
 copy. By convention, we can think of the Github version of our code as
 the source of truth, and the clones that live everywhere else as
 secondary, but we don't have to.
 
 We can even create other remotes, other than "origin" if we want. The
 `remote` subcommand will list all of our remotes (using the `-v` flag
-will show us details).
+will show us 'verbose' details).
 
 ```
 $ git remote -v
@@ -274,7 +276,8 @@ You can run it like this:
 $ python one_loop.py
 ```
 
-Once you have your python program working, add it and commit it to the
+Go ahead and modify the `one_loop` function so it works as we
+described. Once you have it working, add it and commit it to the
 repository. Take a look at your Git history. What do you see? Take a
 look at your repo on Github and click on the "commits" link. Do you
 see the commit you just made?
@@ -301,10 +304,13 @@ experimental codebases. It's not fine for production projects that
 have users.
 
 Generally speaking, on collaborative projects we'll consider our
-`main` branch sacred. This means we will never commit _directly_ to
-the `main` branch. Instead we will commit to a local _branch_ and then
-use a process called a Pull Request to get our local branch into the
-`main` branch.
+`main` branch on our `origin` remote sacred. Indeed, it's probably
+good practice to keep the `main` branch of your local repository
+sacred as well. Generally, this means we will never commit _directly_
+to the `main` branch anywhere. Instead we will commit to a local
+_branch_ and then use a process called a Pull Request to get our local
+branch into our remote `main` branch, then we'll use `fetch` and
+`pull` to sync our local branch with the remote.
 
 This is convenient because it allows us to apply some basic _process_
 to our pull requests (e.g. static analysis, testing, code review) to
@@ -356,7 +362,7 @@ as I described in class. Describe both in as much detail as you can
 
 Now let's commit our code. Note that as long as you're on the correct
 branch, all git operations will happen on that branch. Maybe check
-you're on the right branch one more time? Once you're confident, add
+you're on the correct branch one more time? Once you're confident, add
 and commit your changes.
 
 Now let's look at our history again. You should have several commits
