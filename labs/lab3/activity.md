@@ -33,7 +33,7 @@ def say_hello() -> None:
 
 
 if __name__ == "__main__":
-   say_hello();
+    say_hello();
 ```
 
 Commit it.
@@ -49,29 +49,38 @@ when cloning (so as to not create a conflict with your
 
 ```
 $ # make sure you're in your home directory
-$ git clone git@github.com:[username]/merge-activity.git [username]-merge-activity
+$ git clone git@github.com:[owner-username]/merge-activity.git [owner-username]-merge-activity
 ```
 
-Now you'll have two versions of the respository: yours and your
-partners.
+Now you should have two versions of the respository: yours
+(merge-activity) and your partners
+([owner-username]-merge-activity). List the contents of your home
+directory to confirm that this is the case.
 
 ## Creating a Conflict
 
-Pick one of the two github repositories to use for this project. We'll
+Pick one of the two github repositories to use for this section. We'll
 refer to the repository owner as "owner" and the other person as the
 "collaborator" from here on out.
 
-We're going to work on two features in parallel now. The owner will work on Feature A and the collaborator will work on Feature B The owner of the repo will change directories to their home directory and then go into `merge-activity` activity directory like this:
+We're going to work on two features in parallel now. The owner will
+work on Feature A and the collaborator will work on Feature B. The
+owner of the repo will change directories to their home directory and
+then go into `merge-activity` activity directory like this:
 
 ```
 $ cd merge-activity
 ```
 
-The other will go into the other one:
+The collaborator will go into their clone of the owner's repo on their
+computer.
 
 ```
 $ cd [username]-merge-activity
 ```
+
+These two repositories should have the same remote urls. Which Git
+subcommand can you use to confirm that? Go ahead and confirm it.
 
 Complete the next two sections in parallel.
 
@@ -89,7 +98,6 @@ say_hello("Semmy")
 ```
 
 It will print out:
-
 
 ```
 hello Semmy!
@@ -128,7 +136,7 @@ anything yet.
 ## Merging
 
 Once you're both finished with the sections above, you'll work
-together on this section on the collaborator's computer.
+together on this section on the **collaborator's** computer.
 
 At this point, we are in the situation where you are in a feature
 branch, but main is ahead.
@@ -192,9 +200,9 @@ branch. It should look something like this:
 >>>>>>> feature-b
 ```
 
-Note that `[Feature A Code]` will be replaced with the actual
-associated code. The top part represents the state of the code at your
-`HEAD` (in this case, `HEAD` is an alias for `main`).
+Note that `[Feature A Code]` will be replaced with the actual code
+associated with Feature A. The top part represents the state of the
+code at your `HEAD` (in this case, `HEAD` is an alias for `main`).
 
 Before going further, take a look at the state of your
 repository. Note that `git` gives you helpful instructions on how to
@@ -227,10 +235,12 @@ vice-versa. Change directories into the other repository that was
 created and clone at the beginning, and reimplement Feature A and
 Feature B (but the other person should be working on it).
 
-Now you'll collaborate on the _other_ person's computer to do a
-rebase. Start by examining the history as described above. Take a note
-of the commit hash of `feature-b`. After a successful rebase, that
-should change (since we're creating a new commit).
+Once again, you'll collaborate on the **collaborator's** computer, but
+the other person should be the collaborator now. We'll do a rebase and
+fast-forward this time, instead of a merge. Start by examining the
+history as described above. Take a note of the commit hash of
+`feature-b`. After a successful rebase, that should change (since
+we're creating a new commit).
 
 Next, we'll rebase `main` on the `feature-b` branch, then fast-forward
 merge feature-b back into `main`. So check out the `feature-b`
@@ -262,10 +272,13 @@ Once you're done, check the status again and read the message. What
 should you do now? Go ahead and do it.
 
 Once that's done, you've successfully rebase `main` onto
-`feature-b`. But you're not finished yet, because we wanted to get
-`feature-b` into `main`. Now that `main` is no longer ahead, we can do
-a fast-forward merge into main. To complete this, check out the main
-branch and do a merge.
+`feature-b`. Check the history and note that the commit hash
+associated with `feature-b` has changed as we expected!
+
+We're not finished yet, because we wanted to get `feature-b` into
+`main`. Now that `main` is no longer ahead, we can do a fast-forward
+merge into main. To complete this, check out the main branch and do a
+merge.
 
 ```
 $ git merge feature-b
@@ -275,10 +288,8 @@ Read the output. Now take a look at the history with the `--graph`
 option. How is the history different from the merge above? Do you see
 a merge commit?
 
-Push the changes to Github and take a look at the changes.
+Push the changes to Github and take a look at the commits.
 
 Now you've successfully fixed some merge conflicts, merged, and
 rebased. Do you have any opinions on which is better? Talk with your
-partner about them.
-
-
+partner about your newly found strong opinions.
