@@ -148,3 +148,14 @@ What happens if Commit D and Feature-Branch modify the same file?
 - Activity on Thursday: practice merge conflicts and rebasing
 
 </div>
+---
+## Branching Strategies vs. Branching
+---
+## Performance
+---
+## Monorepos
+---
+## Git vs. Github
+---
+## git --amend
+---
