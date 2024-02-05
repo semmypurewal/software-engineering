@@ -6,8 +6,8 @@
 | Jan 22  | Basics: Developer Environment     | 1/28 Lab 2 Due                            |
 | Jan 29  | Basics: Version Control           | 2/4  Lab 3 Due                            |
 | Feb 5   | Everything-As-Code                | 2/5  Project 1 Assigned                   |
-| Feb 12  | Dependency Management             | 2/15 Guest Speaker<br/>2/18 Project 1 Due |
-| Feb 19  | Testing & Code Quality            | 2/25 Lab 4 Due                            |
+| Feb 12  | Dependency Management             | 2/15 Guest Speaker                        |
+| Feb 19  | Testing & Code Quality            | 2/20 Project 1 Due<br/>2/25 Lab 4 Due     |
 | Feb 26  | Continuous Integration            | 3/3  Lab 5 Due                            |
 | Mar 4   | Concurrency & Async IO            | 3/7  Midterm Exam                         |
 | Mar 11  | Spring Break -- No Classes!       |                                           |
