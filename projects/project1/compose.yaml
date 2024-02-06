@@ -30,7 +30,7 @@ services:
     working_dir: /app
     healthcheck:
       test: "ls dist"
-      timeout: 30s
+      timeout: 120s
       interval: 10s
     env_file: ".env"
     entrypoint: npm run watch
