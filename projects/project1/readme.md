@@ -78,8 +78,8 @@ Once you make a decision, do the following:
 copy the contents of this directory over to the new repository. This
 content will be your initial commit.
 
-2) The back-end engineer creates a new Github project. They will add
-the front-end engineer, Sarah, and Semmy as collaborators and make
+2) The back-end engineer creates a new Github repository. They will
+add the front-end engineer, Sarah, and Semmy as collaborators and make
 sure they have access.
 
 3) The front-end engineer pushes the new repository to the Github
