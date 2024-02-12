@@ -1,20 +1,53 @@
 # Readings
 
+## Week of February 12
+
+This week our topic is "Dependency Management." Like last week, there
+are no labs assigned since you should still be working on Project 1.
+
+* Software Engineering at Google
+  - [Chapter 21: Dependency Management](https://abseil.io/resources/swe-book/html/ch21.html)
+
+* Read about [NPM's left-pad
+  debacle](https://qz.com/646467/how-one-programmer-broke-the-internet-by-deleting-a-tiny-piece-of-code)
+  from 2016.
+
+* Read about [NPM's "everything"
+  debacle](https://socket.dev/blog/when-everything-becomes-too-much)
+  from earlier this year.
+
+* Read Havoc Pennington's blog post from 2017 [outlining the problems
+  with non-exact dependency
+  resolution](https://blog.ometer.com/2017/01/10/dear-package-managers-dependency-resolution-results-should-be-in-version-control/).
+
+* Read [Facebook's blog post upon the release of
+  `yarn`](https://engineering.fb.com/2016/10/11/web/yarn-a-new-package-manager-for-javascript/). How
+  did Facebook solve some of the problems in the readings above?
+
 ## Week of February 5
 
-This week our topic is "Everything-as-Code."  Readings are a bit light because I'm hoping you'll spend your outside-of-class time getting started on [Project 1](projects/project1/readme.md).
+This week our topic is "Everything-as-Code."  Readings are a bit light
+because I'm hoping you'll spend your outside-of-class time getting
+started on [Project 1](projects/project1/readme.md).
 
-* Watch Seth Vargo's [Everything as Code](https://youtu.be/HcmPi7-IVQo) talk. You can also read the transcript [here](https://www.hashicorp.com/resources/everything-as-code-the-future-of-ops-tools).
+* Watch Seth Vargo's [Everything as
+  Code](https://youtu.be/HcmPi7-IVQo) talk. You can also read the
+  transcript
+  [here](https://www.hashicorp.com/resources/everything-as-code-the-future-of-ops-tools).
 
-* Read the [Wikipedia Article on Docker](https://en.wikipedia.org/wiki/Docker_(software)).
+* Read the [Wikipedia Article on
+  Docker](https://en.wikipedia.org/wiki/Docker_(software)).
 
-* Optionally, there's a great online [Docker Tutorial](https://www.docker.com/101-tutorial/) that you can work through. This is the one where you run the following command:
+* Optionally, there's a great online [Docker
+  Tutorial](https://www.docker.com/101-tutorial/) that you can work
+  through. This is the one where you run the following command:
 
 ```
 $ docker run -dp 80:80 docker/getting-started
 ```
 
-Then you can open [localhost](http://localhost) in your browser to complete the tutorial.
+Then you can open [localhost](http://localhost) in your browser to
+complete the tutorial.
 
 ## Week of January 29
 
