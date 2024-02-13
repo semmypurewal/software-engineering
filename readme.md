@@ -1,5 +1,9 @@
 # Software Engineering
 
+## Office Hours
+* Semmy (spurewal@unca.edu): By appointment
+* Sarah (svanwart@unca.edu): MWF 2-3PM in RRO 220 or by appointment
+
 ## Description
 
 In this class, we'll learn about a variety of important Software
