@@ -1,5 +1,5 @@
 ---
-title: "Version Control"
+title: "Everything-as-Code"
 
 revealOptions:
   transition: 'fade'
