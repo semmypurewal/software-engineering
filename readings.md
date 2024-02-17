@@ -1,5 +1,18 @@
 # Readings
 
+## Week of February 19
+
+This week our topic is "Testing and Code Quality." We're back on a lab
+schedule this week, and [Lab 4](/labs/lab4) is on Docker and Poetry.
+
+Also, don't forget [Project 1](/projects/project1) is due on Tuesday at 5:00PM.
+
+We'll read two chapters out of the Software Engineering at Google Book.
+
+* Software Engineering at Google
+  - [Chapter 16: Testing](https://abseil.io/resources/swe-book/html/ch11.html)
+  - [Chapter 20: Static Analysis](https://abseil.io/resources/swe-book/html/ch20.html)
+
 ## Week of February 12
 
 This week our topic is "Dependency Management." Like last week, there
