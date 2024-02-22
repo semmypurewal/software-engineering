@@ -255,7 +255,7 @@ Let's add a dependency. We'll add the `requests` python module which
 will allow us to make http requests.
 
 ```
-$ pip add requests
+$ poetry add requests
 ```
 
 Use the `cat` command to print the contents of your `pyproject.toml` file. How did it change?
