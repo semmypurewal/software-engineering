@@ -53,13 +53,13 @@ First, let's run the Docker `getting-started` tutorial from the
 command line.
 
 ```
-$ docker run -dp 80:80 docker/getting-started
+$ docker run -dp 3000:80 docker/getting-started
 2fa6e0549bc94bfa20132d5ccf5beb2e1ed19a3b712055b21990ae358ac8677d
 ```
 
 Your container is running, and we can prove that by going to
-[http://localhost](http://localhost), where you should see the
-tutorial running. You can also list all running containers.
+[http://localhost:3000](http://localhost:3000), where you should see
+the tutorial running. You can also list all running containers.
 
 ```
 $ docker container ls
@@ -70,26 +70,27 @@ f2a163e91eb0   docker/getting-started   "/docker-entrypoint.…"   4 seconds ago
 Your entries might looks slightly different than mine. Let's try to run it again.
 
 ```
-$ docker run -d -p 80:80 docker/getting-started
+$ docker run -d -p 3000:80 docker/getting-started
 ```
 
-What do you see? You should see an error that mentions the port (80)
+What do you see? You should see an error that mentions the port (3000)
 is already allocated. So let's try something slightly different.
 
 ```
-$ docker run -d -p 8000:80 docker/getting-started
+$ docker run -d -p 3001:80 docker/getting-started
 ```
 
-Note that we changed the `-p` argument from `80:80` to `8000:80`. The
-`-p` specifies port-forwarding from the host computer to the
-container. In this case, we're saying "proxy all network traffic on
-port 8000 of the host computer to port 80 on this container."
+Note that we changed the `-p` argument from `3000:80` to
+`3001:80`. The `-p` specifies port-forwarding from the host computer
+to the container. In this case, we're saying "proxy all network
+traffic on port 3001 of the host computer to port 80 on this
+container."
 
 You can confirm it's working by going to
-[http://localhost:8000](http://localhost:8000).
+[http://localhost:3001](http://localhost:3001).
 
 Now try to run a third copy of the container running on port
-3000. Confirm it works.
+8000. Confirm it works.
 
 Let's take a look at your running containers. What do you see?
 
