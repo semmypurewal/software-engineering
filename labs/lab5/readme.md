@@ -29,16 +29,16 @@ ENTRYPOINT bash
 ```
 
 This is a tiny Dockefile that simply adds poetry to the base python
-image. To build it, we use the `docker build` command from the
-directory that has the `Dockerfile`. It also overrides the default
-behavior of the `python:latest` image so that the entrypoint is `bash`
-instead of the Python interpreter.
+image. It also overrides the default behavior of the `python:latest`
+image so that the entrypoint is `bash` instead of the Python
+interpreter. To build it, we use the `docker build` command from the
+directory that has the `Dockerfile`.
 
 ```
 $ docker build . -t lab5:latest
 ```
 
-This command builds the image, and tags it with the `lab4:latest`
+This command builds the image, and tags it with the `lab5:latest`
 tag. Once it finishes building, let's see if we can find it.
 
 ```
@@ -59,16 +59,16 @@ Poetry (version 1.8.1)
 Now we want to create a `pyproject.toml` file for our program, but we
 want it created with the correct permissions (unlike last week, when
 we created it with root permissions). So on our host machine, let's
-run two `touch` commands.
+run two `touch` commands in the shared directory.
 
 ```
 $ touch pyproject.toml
 $ touch poetry.lock
 ```
 
-Let's initialize our `pyproject.toml` file now on our container, just
-as we did last week. After that, let's log out of the container and
-notice ls the contents of the directory with the `-al` flag. What do
+Now let's initialize our `pyproject.toml` file now on our container,
+just as we did last week. After that, let's log out of the container
+and list the contents of the directory with the `-al` flag. What do
 you see? The permissions should be correct.
 
 
@@ -76,7 +76,7 @@ you see? The permissions should be correct.
 
 Run your container again using the same command as before.
 
-Let's start with a basic Card class in a file called `card.py`.
+Let's start by building a basic Card class in a file called `card.py`.
 
 ```
 class Card:
@@ -133,8 +133,8 @@ code.
 
 ## Static Analysis
 
-Let's start with formatting. In Python, we can use a program called
-`black` to autoformat our code. Let's add it to our poetry project.
+We'll start with formatting. In Python, we can use a program called
+`black` to autoformat our code. Add it to our poetry project.
 
 ```
 $ poetry add -G dev black
@@ -182,9 +182,10 @@ semicolon to the end of one of your lines and you should see one.
 
 ## A Simple Check Script
 
-Let's revisit lab 2 and write a bash script! This script will be
-called `check.sh` and it will check if there are any formatting or
-linter errors. It should run the following commands.
+Now we'll revisit what we learned in [lab 2](../lab2) and write a bash
+script. This script will be called `check.sh` and it will check if
+there are any formatting or linter errors. It should run the following
+commands.
 
 ```
 $ poetry run black --check *.py
