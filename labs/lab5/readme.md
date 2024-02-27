@@ -46,7 +46,9 @@ $ docker image ls
 ```
 
 What do you see? Do you see the image in the list? Now we can run
-it. Can you figure out the command to do so from last week's lab?
+it. Can you figure out the command to do so from last week's lab? Like
+last wee, we'll want to share our current directory with the container
+in a directory called `/app`.
 
 Once you're on the container, you can confirm Poetry is there by
 running the version.
