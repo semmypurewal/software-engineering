@@ -17,6 +17,22 @@ revealOptions:
 - **March 26**: Project 2 Due
 
 ---
+## Midterm Format
+- Written Exam
+- 10-15 short answer & coding questions
+- Python & JavaScript
+
+---
+## Midterm Preparation
+
+- Readings
+- Concept Lectures/Discussions
+- Labs & In-class Activities
+- Guest Lectures
+- Project 1 (front-end **or** back-end)
+- Practice coding from memory
+---
+
 ## Continuous Integration
 ---
 ## We have tests, we have static analysis, now what?
