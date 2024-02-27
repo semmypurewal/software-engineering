@@ -3,8 +3,8 @@
 ## Week of February 26
 
 This week we'll be continuing the themes started last week by
-discussing Continuous Integration, and we'll be doing a lab on testing
-and static analysis.
+discussing Continuous Integration, and we'll be doing [a lab on testing
+and static analysis](labs/lab5).
 
 There's a light reading load this week so that you can catch up on
 reading from the previous weeks. The midterm exam is next week.
