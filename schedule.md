@@ -9,7 +9,7 @@
 | Feb 12  | Dependency Management             | 2/15 Guest Speaker                           |
 | Feb 19  | Testing & Code Quality            | 2/20 Project 1 Due<br/>2/25 Lab 4 Due        |
 | Feb 26  | Continuous Integration            | 3/3  Lab 5 Due                               |
-| Mar 4   | Concurrency & Async IO            | 3/5 Project 2 Assigned<br/>3/7 Midterm Exam  |
+| Mar 4   | Concurrency & Async IO            | 3/7 Project 2 Assigned<br/>3/7 Midterm Exam  |
 | Mar 11  | Spring Break -- No Classes!       |                                              |
 | Mar 18  | Front-End: UI Frameworks          | 3/22 Last Day for W<br/>3/26 Project 2 Due   |
 | Mar 25  | Front-End: UI Infrastructure      | 3/31 Lab 6 Due                               |
