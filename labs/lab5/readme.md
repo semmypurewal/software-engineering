@@ -20,7 +20,7 @@ share it with others. To do that, we use a Dockerfile.
 
 We're going to start by creating a Dockerfile that has Python and
 Poetry installed on it. Create the following file and save it as
-Dockerfile.
+`Dockerfile`.
 
 ```
 from python:3.11
@@ -106,14 +106,27 @@ import unittest
 class CardTest(unittest.TestCase):
     def test_str(self):
         c = Card("A", "S")
-        self.assertTrue(str(c) == "A of S")
-
+        self.assertTrue(str(c) == "A of S", "Stringified version should be 'A of S'")
 
 if __name__ == "__main__":
     unittest.main()
 ```
 
-Now run the `test.py` program on your container. What do you see?
+In the assertion, the comparison is called the assertion *predicate*
+and the string is a english string representing what should be true.
+
+Now run the `test.py` program on your container. What do you see? If
+all goes well, the test passed. Now let's make it fail. You can do
+that in a few different ways:
+
+- change `assertTrue` to `assertFalse`
+- change the card constructor call to `Card("A", "C")`
+- change the assertion predicate to `str(c) != "A of S"`
+- change the string in the assertion predicate to `"A of C"`
+
+Make it fail in all of these different ways and see how the error
+message changes. Make sure you fix it after you do each.
+
 Let's continue with the Deck class defined in a file called
 `deck.py`. Let's have a constructor that loops over all suits and all
 ranks to create 52 cards. You can copy the code from Project 1 if you
@@ -264,5 +277,6 @@ errors.
 
 ## Submitting
 
-Push your branch and create a pull request against the main
-repository. Tag me in a comment on your pull request.
+Add and commit all of the new files to your branch. Push your branch
+and create a pull request against the main repository. Tag me in a
+comment on your pull request.
