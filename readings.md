@@ -1,5 +1,17 @@
 # Readings
 
+## Week of February 26
+
+This week we'll be continuing the themes started last week by
+discussing Continuous Integration, and we'll be doing a lab on testing
+and static analysis.
+
+There's a light reading load this week so that you can catch up on
+reading from the previous weeks. The midterm exam is next week.
+
+* Software Engineering at Google
+  - [Chapter 23: Continuous Integration](https://abseil.io/resources/swe-book/html/ch23.html)
+
 ## Week of February 19
 
 This week our topic is "Testing and Code Quality." We're back on a lab
