@@ -233,6 +233,7 @@ hand = PokerHand(d.deal(), d.deal(), d.deal(), d.deal(), d.deal())
 
 hand.containsHighCard() # => always returns true
 hand.containsPair()  # => returns true has a pair
+hand.containsTwoPair()  # => returns true if has two pair
 hand.containsThreeOfAKind() # => returns true if has a 3 of a kind
 hand.containsStraight()
 hand.containsFlush()
@@ -243,6 +244,10 @@ hand.containsRoyalFlush()
 
 hand.highestRank() # => returns the highest ranking hand
 ```
+
+You can read the [wikipedia article on Poker
+Hands](https://en.wikipedia.org/wiki/List_of_poker_hands) to better
+understand each of these ranks.
 
 Write the tests while you're writing the methods. So start by writing
 a PokerHandTest class and writing the test for
