@@ -123,6 +123,13 @@ back as a Python dictionary.
 5. Once you have that all scaffolded, you are ready to start really
 working.
 
+6. Create a new repository in Github for your project, and add Sarah
+and Semmy as collaborators.
+
+7. Scaffold things with the click example code below, and experiment
+with options and arguments. Once you have something basic working, you
+can make your first pull request!
+
 ## API Key Security
 
 Note that the API key should not be hardcoded into your program nor
@@ -142,7 +149,7 @@ Now in your Python program, you can extract it by using the
 ```
 import os
 
-API_KEY=os.environ["API_KEY"]
+API_KEY=os.environ["GIPHY_API_KEY"]
 print(API_KEY)
 ```
 
@@ -209,6 +216,11 @@ documentation on
 options](https://click.palletsprojects.com/en/8.1.x/options/) to learn
 how to do that.
 
+For the search command, you'll also need to add an argument for the
+search terms. You'll need to read the [click documentation on
+arguments](https://click.palletsprojects.com/en/8.1.x/arguments/) to
+learn how to manage arguments.
+
 You could easily hack this together from here, but let's try to make
 it a bit more testable. To do that, we'll `GiphyCLI` class and a
 `GiphyAPI` class. These will be imported into your main program above.
@@ -260,6 +272,8 @@ would expect it!
 
 ## Tips
 
+### Use Poetry Outside of Docker
+
 Since this project is a simple Python tool, you don't /have/ to use
 docker, which may make it easier. You most likely have a version of
 Python 3 installed on your system. You can confirm this by running
@@ -296,3 +310,5 @@ $ curl "https://api.giphy.com/v1/gifs/search?api_key={API_KEY}&q=hello&limit=25&
 You can also use [Giphy's API
 Explorer](https://developers.giphy.com/explorer/) to experiment with
 requests.
+
+### Bundling Tips (Coming Soon)
