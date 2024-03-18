@@ -1,5 +1,29 @@
 # Readings
 
+## Week of March 18
+
+We'll have a light reading load this week to give you time to work on
+Project 2.
+
+This week we'll start talking about the challenges associated with
+front-end development. The goal is to understand, at a high-level, the
+following technologies:
+
+1) [HTML](https://en.wikipedia.org/wiki/HTML) & [CSS](https://en.wikipedia.org/wiki/CSS)
+2) [JavaScript](https://en.wikipedia.org/wiki/JavaScript) and the [DOM](https://en.wikipedia.org/wiki/Document_Object_Model)
+3) [React.js](https://en.wikipedia.org/wiki/React_(software))
+
+Before class on Thursday, have a conversation with [Chat
+GPT](https://chat.openai.com) about Unix. This should be a
+_conversation_, not just a list of questions and answers. Ask
+follow-up questions and ask for clarifications. At the end of this
+conversation You should know the answers to the following:
+  - What is front-end engineering? What is UI Engineering?
+  - When did it become a distince subdiscipline of computer programming?
+  - What are some common technologies used in front-end engineering?
+  - What's the best way to get a job in UI Engineering?
+  - Is UI Engineering easier than other forms of engineering?
+
 ## Week of February 26
 
 This week we'll be continuing the themes started last week by
