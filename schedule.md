@@ -9,12 +9,12 @@
 | Feb 12  | Dependency Management             | 2/15 Guest Speakers: Andrea & Mark           |
 | Feb 19  | Testing & Code Quality            | 2/20 Project 1 Due<br/>2/25 Lab 4 Due        |
 | Feb 26  | Continuous Integration            | 3/3  Lab 5 Due                               |
-| Mar 4   | Concurrency & Async IO            | 3/7 Project 2 Assigned<br/>3/7 Midterm Exam  |
+| Mar 4   | Review                            | 3/7 Project 2 Assigned<br/>3/7 Midterm Exam  |
 | Mar 11  | Spring Break -- No Classes!       |                                              |
-| Mar 18  | Front-End: UI Frameworks          | 3/22 Last Day for W<br/>                     |
-| Mar 25  | Front-End: UI Infrastructure      | 3/26 Project 2 Due<br/>3/31 Lab 6 Due        |
+| Mar 18  | Front-End: UI Infrastructure      | 3/22 Last Day for W                          |
+| Mar 25  | Front-End: UI Frameworks          | 3/26 Project 2 Due<br/>3/31 Lab 6 Due        |
 | Apr 1   | Front-End: Product Considerations | 4/2  Guest Speaker: Dave<br/>4/7 Lab 7 Due   |
-| Apr 8   | Back-End: Stateful Applications   | 4/14 Lab 8 Due                               |
+| Apr 8   | Back-End: Concurrency & State     | 4/14 Lab 8 Due                               |
 | Apr 15  | Back-End: Model-View Controller   | 4/16 Project 3 Assigned                      |
 | Apr 22  | Back-End: Scalability             | 4/23 No Classes (symposium)                  |
 | Apr 29  | Catch Up/Review                   | 4/30 Project 3 Due, Last Day                 |
