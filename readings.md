@@ -1,5 +1,14 @@
 # Readings
 
+## Week of March 25
+
+This week, we're going to continue talking about front-end
+development. Instead of readings this week, we'll watch a documentary
+about how React was created. The documentary is a little over an hour
+and is actually quite good!
+
+[How A Small Team of Developers Created React at Facebook](https://youtu.be/8pDqJVdNa44?si=VQofcNGnKqTY-fMX)
+
 ## Week of March 18
 
 We'll have a light reading load this week to give you time to work on
