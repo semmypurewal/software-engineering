@@ -56,14 +56,13 @@ For web dev trends / news:
 
 ## Activity
 Today, we will exploring React Component Libraries.
-1. Fork the demo repo
+1. Fork the demo repo: [https://github.com/cs-at-unca/ant-design-components](https://github.com/cs-at-unca/ant-design-components)
 2. From your CLI, clone your version of the repo:
-    * git clone https://github.com/<your_username>/ant-design-components
-3. Navigte into ant-design-components
+    * `git clone https://github.com/<your_username>/ant-design-components`
+3. Navigate into ant-design-components
 4. Install the dependencies
     * npm install
 5. Run the server:
     * npm run dev
 6. Open the code in your code editor
-
-Try experimenting with the `antd` components! Check out [the documentation](https://ant.design/components/overview).
+7. Try experimenting with the `antd` components! Check out [the documentation](https://ant.design/components/overview).
