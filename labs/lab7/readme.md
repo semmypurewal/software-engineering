@@ -268,6 +268,8 @@ To complete this lab, please do the following:
 2. When the clicks the search button, issue a query to Spotify with the user-specified `q` and `limit` arguments.
 3. When the response comes back from the server draw a carousel with an audio player (iframe) for each song -- one per slide.
 
+[Here's a demo](https://svanwart.github.io/spotify-project/) of what your app should roughly do.
+
 
 ### Hints
 
