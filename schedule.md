@@ -13,7 +13,7 @@
 | Mar 11  | Spring Break -- No Classes!       |                                             |
 | Mar 18  | Front-End: UI Infrastructure      | 3/22 Last Day for W                         |
 | Mar 25  | Front-End: UI Frameworks          | 3/26 Project 2 Due<br/>3/31 Lab 6 Due       |
-| Apr 1   | Front-End: Product Considerations | 4/2 Guest Speaker: Dave<br/>4/7 Lab 7 Due   |
+| Apr 1   | Front-End: Product Considerations | 4/2 Guest Speaker: Dave                     |
 | Apr 8   | Back-End: Concurrency & State     | 4/9 Lab 7 Due                               |
 | Apr 15  | Back-End: Model-View-Controller   | 4/16 Lab 8 Due<br/>4/16 Project 3 Assigned  |
 | Apr 22  | Back-End: Scalability             | 4/23 No Classes (symposium)                 |
