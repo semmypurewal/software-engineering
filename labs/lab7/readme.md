@@ -1,6 +1,12 @@
-# Lab 7 -- React II: More cool stuff
+# Lab 7 -- React II: More cool stuff (due Tuesday, April 9)
 
-The goals with this lab are as follows:
+
+
+## Overview
+In this lab, you will be using a component library and the Spotify API to create way to search and listen to songs on Spotify. When you're done with your lab, it should look something like this:
+* [https://svanwart.github.io/spotify-project/](https://svanwart.github.io/spotify-project/)
+
+Try it out to get a feel of how it should work. The goals with this lab are as follows:
 
 1. Continue practicing your React skills
 1. Work with a component library -- we will be using Ant Design (`antd` node module) by Alibaba
@@ -267,6 +273,8 @@ To complete this lab, please do the following:
     * The number of songs they want (max is 20)
 2. When the clicks the search button, issue a query to Spotify with the user-specified `q` and `limit` arguments.
 3. When the response comes back from the server draw a carousel with an audio player (iframe) for each song -- one per slide.
+
+[Here's a demo](https://svanwart.github.io/spotify-project/) of what your app should roughly do.
 
 
 ### Hints
