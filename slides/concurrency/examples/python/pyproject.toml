@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "asyncio_examples"
+version = "0.1.0"
+description = ""
+authors = ["Semmy Purewal <semmypurewal@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.9"
+aiorequest = "^0.0.2"
+aiohttp = "^3.9.3"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
