@@ -6,7 +6,7 @@ This week, we're going to start back-end development. Since the React
 documentary seemed like a hit, this week we'll watch a Node.js
 documentary by the same folks.
 
-[https://youtu.be/LB8KwiiUGy0?si=qBYu0IftGbAuBWWH](https://youtu.be/LB8KwiiUGy0?si=qBYu0IftGbAuBWWH)
+[Node.js: The Documentary | An origin story](https://youtu.be/LB8KwiiUGy0?si=HCdkcFEiIPlGt79l)
 
 Please watch this by Thursday. There will be a quiz. :)
 
