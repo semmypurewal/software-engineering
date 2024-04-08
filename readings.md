@@ -1,5 +1,18 @@
 # Readings
 
+## Week of April 8
+
+This week, we're going to start back-end development. Since the React
+documentary seemed like a hit, this week we'll watch a Node.js
+documentary by the same folks.
+
+[https://youtu.be/LB8KwiiUGy0?si=qBYu0IftGbAuBWWH](https://youtu.be/LB8KwiiUGy0?si=qBYu0IftGbAuBWWH)
+
+Please watch this by Thursday. There will be a quiz. :)
+
+Our topic on Tuesday will be Concurrency. If all goes well on
+Thursday, we'll start talking about stateful applications.
+
 ## Week of March 25
 
 This week, we're going to continue talking about front-end
