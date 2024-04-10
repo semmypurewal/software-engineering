@@ -268,18 +268,12 @@ A "Promise" Version
 
 ```javascript
 function main() {
-  request("https://new.cs.unca.edu", (err, response) => {
-    if (err) {
-      throw err;
-    }
-    console.log(response);
+  request("https://example.com").then((result) => {
+    console.log(result);
   });
 
-  request("https://www.example.com", (err, response) => {
-    if (err) {
-      throw err;
-    }
-    console.log(response);
+  request("https://new.cs.unca.edu").then((result) => {
+    console.log(result);
   });
 
   console.log("waiting...");
@@ -338,7 +332,7 @@ await "blocks" the current function
     request("https://new.cs.unca.edu").then((result) => {
       console.log(result);
       console.log("wait...what happened?");
-    });
+2    });
   });
 ```
 ---
