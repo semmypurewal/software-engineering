@@ -3,11 +3,11 @@
 ## Setting Things Up
 
 Let's start with some code that's similar to what we did in [lab
-4]("../lab4"). Take a look at [crawler.py]("./crawler.py").
+4](../lab4). Take a look at [crawler.py](./crawler.py).
 
 We'll need to start up a python docker container, install poetry,
 install the dependencies defined in pyproject.toml and then run
-it. Refer to Lab 4 if you don't remember how to do it.
+it. Refer to [Lab 4](../lab4) if you don't remember how to do it.
 
 When you successfully run the program, you'll see a lot of output, but
 the most important is the last line. It should look something like
