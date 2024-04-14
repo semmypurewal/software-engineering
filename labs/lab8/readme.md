@@ -161,7 +161,7 @@ results. Show the results in your `answers.md` file.
 
 ## Submitting
 
-Create a pull request against the main Softawre Engineering repository
+Create a pull request against the main Software Engineering repository
 and mention us in a comment.
 
 ## Tips
