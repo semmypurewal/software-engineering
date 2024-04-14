@@ -163,3 +163,97 @@ results. Show the results in your `answers.md` file.
 
 Create a pull request against the main Softawre Engineering repository
 and mention us in a comment.
+
+## Tips
+
+### Batch Your Requests
+
+This is the code that crawls synchronously.
+
+```python
+        while len(self._queue) > 0 and self._queue[0].depth < max_depth:
+            link_to_visit = self._queue.popleft()
+            next_links = self.visitSync(link_to_visit)
+            self._queue.extend(next_links)
+
+            if len(self._queue) > 0:
+                print(f"next: {str(self._queue[0])}")
+```
+
+We'll do something similar in the async version, but we'll do the
+requests in batches. To build the batches, you can grab out a slice of
+the array in Python.
+
+A slice is pretty straight-forward. You just specify the starting
+index in the array, the ending index in the array, or both. Here's an
+example from an interactive session I had with the Python REPL. You
+can experiment by simply running the `python` (or the `python3`)
+command from the command line.
+
+```python
+>>> l = [1,2,3,4,5,6,7]
+>>> l[:5]
+[1, 2, 3, 4, 5]
+>>> l[3:]
+[4, 5, 6, 7]
+>>> l[2:5]
+[3, 4, 5]
+>>>l[2:20]
+[3, 4, 5, 6, 7]
+```
+
+Note that the last slice requests indices beyond the end of the list,
+but it only returns up to the end of the list. This is helpful.
+
+How can we use this to build batches? Maybe something like this.
+
+```python
+        while len(self._queue) > 0 and self._queue[0].depth < max_depth:
+            # for each iteration, we'll build a batch instead of doing
+            # a single request
+
+            # get a slice of length at most batch size
+            links_to_visit = list(self._queue)[0:batch_size]
+
+            # pop those links off the front of the queue
+            for i in range(len(links_to_visit)) self._queue.popleft()
+
+            # now we visit those urls
+            next_links = await visitAsync(links_to_visit)
+```
+
+
+### Use Python's Spread Operator
+
+This is a brief explanation of the code above that looks like this.
+
+```python
+coros = [ self._fetchAsync(url) for url in urls_to_visit ]
+bodies = asyncio.gather(*coros)
+```
+
+You'll ultimately want to create an array of coroutines, and then send
+that into `asyncio.gather`. Unfortunately, the API for `gather` does
+not accept an array. But you can convert an array of elements into
+individual arguments by using Python's spread operator, which is an
+`*`.
+
+Consider this method.
+
+```python
+def add(a, b):
+    return a + b
+```
+
+Now suppose you have an array of two numbers.
+
+```
+args = [1, 2]
+```
+
+You can call add with those args using the spread operator.
+
+```
+print(add(*args))
+# This will print 3
+```
