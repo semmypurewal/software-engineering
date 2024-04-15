@@ -1,5 +1,34 @@
 # Readings
 
+## Week of April 15
+
+This week we're going to talk about stateful applications. What does
+it mean for an application to be stateful? It means that information
+persists beyond a single session. All of the interesting applications
+you use are stateful applications.
+
+In practice, a stateful application typically involves a database or
+data store of some sort. So we'll spend this week talking about
+databases at a high level.
+
+In lieu of reading this week, we have an [in-class
+activity](./activities/activity3) that uses [a
+tutorial](https://www.postgresqltutorial.com/). You should spend your
+reading time this week reading through as much of the tutorial as
+possible, and we will actually do some of it in class via Docker.
+
+In addition, please have a conversation about databases with Chat GPT
+this week. Here are some questions that you probably want to ask.
+
+- What is a database? What are some popular databases? What are their
+  trade-offs?
+- What is a relational database? What is a NoSQL database and how is
+  it different from a relational database? Are there trade-offs
+  between the two?
+- Should we write raw SQL in an application? What are the trade-offs
+  to doing that? What are the alternatives?
+- What is an object-relational mapper?
+
 ## Week of April 8
 
 This week, we're going to start back-end development. Since the React
