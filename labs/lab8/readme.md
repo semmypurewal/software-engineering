@@ -123,7 +123,7 @@ this:
 
 ```
 coros = [ self._fetchAsync(url) for url in urls_to_visit ]
-bodies = asyncio.gather(*coros)
+bodies = await asyncio.gather(*coros)
 ```
 
 Now we'll need to run `_extractLinks` on all of the resulting bodies.
@@ -229,7 +229,7 @@ This is a brief explanation of the code above that looks like this.
 
 ```python
 coros = [ self._fetchAsync(url) for url in urls_to_visit ]
-bodies = asyncio.gather(*coros)
+bodies = await asyncio.gather(*coros)
 ```
 
 You'll ultimately want to create an array of coroutines, and then send
