@@ -1,4 +1,4 @@
-# Lab 3 -- Collaborative Activity
+# Activity 1 -- Merge Conflicts
 
 This activity is designed to be completed entirely in class.
 
