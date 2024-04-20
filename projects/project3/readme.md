@@ -293,3 +293,195 @@ page for either server or client changes.
 This is probably a good commit/PR point, so go ahead and do that.
 
 ## Set up the Database
+
+Now we'd like to have an instance of postgres running. Note that this
+will be a separate container from our ui and server
+containers. Typically, we could just run a postgres container directly
+like this.
+
+```
+$ docker run -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:15
+```
+
+This sets up the password for the databse to be `postgres` and
+forwards the container postgres port (5432) to the same port on the
+host (you may need to modify this if the port has a conflict).
+
+This works fine, but wouldn't it be great to just run this as part of
+the `docker compose up` command, along with our UI and server? Well,
+you can!
+
+To bootstrap things, let's go ahead and set up a container with our
+dvdrental database set up. Create a new directory in your project
+called `db` and copy the `Dockerfile` and `init.sh` script from
+[activity 4](../../activities/activity4) to the new directory.
+
+
+Now let's add the following entry to our `docker compose`
+services:
+
+```
+  db:
+    build:
+      context: db
+    environment:
+      - POSTGRES_PASSWORD=postgres
+    healthcheck:
+      test: "psql -U postgres -h localhost -p 5432"
+      timeout: 60s
+      interval: 10s
+```
+
+This tells docker compose to use the `Dockerfile` in the `db`
+directory to build our container image, and to test to make sure we
+can make connections to the `db` before we consider it "healthy."
+
+One thing left to do: make it so your `server` container doesn't start
+until the `db` container is healthy. To do this, we do the same thing
+we did for the `ui` containers. Go ahead and do that.
+
+Once we're good, let's run `docker compose down` and `docker compose
+up` again. We can see that our database server is there by running
+`docker exec` as in [Activity 3](../../activities/activity3).
+
+```
+$ docker exec -it project3-db-1 bash
+```
+
+Let's can confirm the dvdrental database is there as we did
+before. Now let's try to connect to it from our application.
+
+This is a good place to commit and set up a PR.
+
+## Accessing a Model in a Controller
+
+We'll start by copying some code from [orm.py in Activity
+4](../../activities/activity4) into a file called `models.py` file.
+
+```python
+from sqlalchemy.ext.automap import automap_base
+from sqlalchemy.schema import MetaData
+
+
+class AutoModels:
+    def __init__(self, engine):
+        self._base = None
+        self._engine = engine
+
+    async def get(self, table_name: str):
+        if not self._base:
+            await AutoModels._async_init()
+        return getattr(self._base.classes, table_name, None)
+
+    async def _async_init(self):
+        async with self._engine.connect() as conn:
+            metadata = MetaData()
+            await conn.run_sync(metadata.reflect)
+            self._base = automap_base(metadata=metadata)
+            self._base.prepare()
+
+    @staticmethod
+    async def create(engine):
+        instance = AutoModels(engine)
+        await instance._async_init()
+        return instance
+```
+
+This is simply our `AutoModels` class from `orm.py`. Now we need to
+initialize it in our FastAPI app. Since initializing these models
+requires a call to the database, it's relatively expensive, so we
+should do it before the application starts.
+
+FastAPI has a notion of "lifespan" events that allow you to run things
+before the server starts and before it shuts down. Here's a modified
+FastAPI server that does what we want and sets up a new route that
+returns data from the `film` table.
+
+```python
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
+from sqlalchemy.future import select
+
+from models import AutoModels
+
+engine = create_async_engine(
+    "postgresql+asyncpg://postgres:postgres@db:5432/dvdrental", echo=True
+)
+
+
+auto_models = None
+
+
+async def lifespan(app):
+    print("startup")
+    global auto_models
+    auto_models = await AutoModels.create(engine)
+    yield
+    print("shutdown")
+
+
+app = FastAPI(lifespan=lifespan)
+
+
+@app.get("/api/v1/hello")
+async def root():
+    return {"message": "Hello World"}
+
+
+@app.get("/api/v1/films")
+async def films():
+    Film = await auto_models.get("film")
+
+    results = []
+
+    async with AsyncSession(engine) as session:
+        films = await session.execute(select(Film))
+        for film in films.scalars().all():
+            results.append({"title": film.title, "description": film.description})
+    return results
+
+
+app.mount("/", StaticFiles(directory="ui/dist", html=True), name="ui")
+```
+
+Test this out and make sure the route is returning data from the
+database as you'd expect. If it is, let's go ahead and commit it.
+
+## Creating a View
+
+Now that all the pieces of your app are working, let's create a React
+view that returns data from the server-side `films` API. In our
+main.jsx file, we can create a simple React component to display the
+data. It might look something like this.
+
+```javascript
+function Film({ title, description }) {
+  return (
+    <div>
+      <h3>{title}</h3>
+      <p>{description}</p>
+    </div>
+  );
+}
+```
+
+Now, in our main file, we'll fetch the data from the API and create a
+list of those components from the list of retrieved data using the Map
+function that Sarah explained in class. Our main function might look
+something like this.
+
+```javascript
+async function main() {
+  const filmsResponse = await fetch("/api/v1/films");
+  const films = await filmsResponse.json();
+
+  const rootElt = document.getElementById("app");
+  const root = createRoot(rootElt);
+  root.render(
+    films.map((film) => (
+      <Film title={film.title} description={film.description} />
+    )),
+  );
+}
+```
