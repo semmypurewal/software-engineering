@@ -348,15 +348,36 @@ up` again. We can see that our database server is there by running
 $ docker exec -it project3-db-1 bash
 ```
 
-Let's can confirm the dvdrental database is there as we did
-before. Now let's try to connect to it from our application.
+Let's confirm the dvdrental database is there as we did before. Now
+let's try to connect to it from our application.
 
 This is a good place to commit and set up a PR.
 
 ## Accessing a Model in a Controller
 
-We'll start by copying some code from [orm.py in Activity
-4](../../activities/activity4) into a file called `models.py` file.
+Before we do anything, we'll need to add some Python libraries (via
+Poetry, of course) to the docker image for our server. We'll need to
+add both sqlalchemy with the asyncio extras, and we'll also need to
+add asyncpg. I don't think we've added a poetry dependency with extras
+before, so here's how you can do that:
+
+```
+$ poetry add "sqlalchemy[asyncio]"
+```
+
+Installing the `asyncpg` dependency should be second nature by now. :)
+
+Remember that since you're installing poetry dependencies as part of
+the build process, you'll need to tell docker compose to rebuild the
+image next time you launch it to get the new dependencies.
+
+```
+$ docker compose up --build
+```
+
+Once our dependencies are squared away, we'll copy some code from
+[orm.py in Activity 4](../../activities/activity4) into a file called
+`models.py` file.
 
 ```python
 from sqlalchemy.ext.automap import automap_base
@@ -485,3 +506,6 @@ async function main() {
   );
 }
 ```
+
+## Creating Your Own Data Model
+
