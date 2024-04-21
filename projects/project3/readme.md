@@ -459,7 +459,12 @@ async def films():
     async with AsyncSession(engine) as session:
         films = await session.execute(select(Film))
         for film in films.scalars().all():
-            results.append({"title": film.title, "description": film.description})
+            results.append(
+                {
+                    "title": film.title,
+                    "description": film.description,
+                    "id": film.film_id,
+                }
     return results
 
 
@@ -469,7 +474,7 @@ app.mount("/", StaticFiles(directory="ui/dist", html=True), name="ui")
 Test this out and make sure the route is returning data from the
 database as you'd expect. If it is, let's go ahead and commit it.
 
-## Creating a View
+## Creating an Index
 
 Now that all the pieces of your app are working, let's create a React
 view that returns data from the server-side `films` API. In our
@@ -477,15 +482,18 @@ main.jsx file, we can create a simple React component to display the
 data. It might look something like this.
 
 ```javascript
-function Film({ title, description }) {
+function FilmEntry({ id, title, description }) {
   return (
-    <div>
-      <h3>{title}</h3>
-      <p>{description}</p>
-    </div>
+    <p>
+      <a href={`/film/${id}`}>{title}</a>: {description}
+    </p>
   );
 }
 ```
+
+Notice that this React component produces a link that will not work
+yet. The goal is that this will eventually take us to the "Film"
+view. We will get to that in a moment.
 
 Now, in our main file, we'll fetch the data from the API and create a
 list of those components from the list of retrieved data using the Map
@@ -501,11 +509,178 @@ async function main() {
   const root = createRoot(rootElt);
   root.render(
     films.map((film) => (
-      <Film title={film.title} description={film.description} />
+      <ul>
+        <li>
+          <FilmEntry
+            id={film.id}
+            title={film.title}
+            description={film.description}
+          />
+        </li>
+      </ul>
     )),
   );
 }
 ```
 
-## Creating Your Own Data Model
+Let's make sure that your index is showing up (and, yes, the links
+will not work). Once it is, let's commit, make a PR, and move on to
+the next section.
 
+## Creating a Film View
+
+### Scaffolding The UI
+
+Let's make those links work! First, we're going to create a new "film"
+view which you can think of as a new HTML file. The easiest way to do
+this is to copy the existing `index.html` file to a file called
+`film.html` and the existing `main.jsx` file to a file called
+`film.jsx`.
+
+Then we'll edit it so that the `film.html` file is loading the
+`film.jsx` script. You can also modify the `film.jsx` component so
+that it just shows something like "This is the Film View" instead of
+having it behave the same as `main.jsx`. That will help us make sure
+things are working correctly.
+
+Next, we need to tell vite about the new view so it builds it. Until
+now, we haven't needed a vite config file since it uses `index.html`
+as the entry point by default. Creating a config that specifies both
+isn't too hard. Just create a file called `vite.config.js` in your
+`ui` directory, and populate it like this.
+
+```javascript
+const { defineConfig } = require("vite");
+
+module.exports = defineConfig({
+  build: {
+    rollupOptions: {
+      input: {
+        main: "./index.html",
+        film: "./film.html",
+      },
+    },
+  },
+});
+```
+
+You may need to restart your ui container to get this to take effect.
+
+```
+$ docker compose restart ui
+```
+
+Once that happens, you should see `film.html` inside the `dist`
+directory in `ui`.
+
+### Creating the Controller
+
+In `server.py` we'll create a new route (controller) to deliver the
+view. First, we'll need to import Fast API's `HTMLResponse` library.
+
+```python
+from fastapi.responses import HTMLResponse
+```
+
+Then we'll create the route.
+
+```python
+@app.get("/film/{id}", response_class=HTMLResponse)
+async def film(id: int):
+    with open("ui/dist/film.html") as file:
+        return file.read()
+```
+
+Notice how we've "templatized" the route, and the id is piped through
+to the function. This will become important in the next section.
+
+### Creating the API
+
+Now we'll want to create the film API route that you'll call from
+JavaScript to get your data to populate the view. The function header
+is going to look similar to the route above, and the body will look
+similar to the `films` route we created earlier that returns all the
+film.
+
+The difference is that we want to query the model and get back just
+the data associated with the provided id. Write the database query,
+and return /all/ the information associated with the film, although we
+can leave out the data for joined tables for the time being.
+
+### Updating the View
+
+Now let's build out the UI where we show all the information
+associated with the film. To do this, you'll need to make an API call
+to the route you just created. To do this, you'll need to extract the
+ID from the route.
+
+The path is stored in `window.location.pathname`. But it will be
+something like `film/388` and you just need the `388` part. Chat GPT
+can probably suggest various approaches that can help you extract
+that.
+
+Once you have the ID, you'll need to fetch the data. Then you can
+construct the view as a React component.
+
+Once you get the view displaying all of the film data, add a link to
+take you back to the root list view so it's easy to jump around. This
+is a good place to commit and make a PR (with a screenshot of your
+UI!), so go ahead and do that.
+
+## Creating Your Own Data Models
+
+This is the part where I was going to have you create your own data
+model. I spent quite a bit of time trying to figure out how to do that
+in a minimal, understandable way that would also scale up to a larger
+application. Ultimately, I decided that we just won't have time this
+semester. :(
+
+That said, [SQLAlchemy's ORM Quick
+Start](https://docs.sqlalchemy.org/en/20/orm/quickstart.html) shows
+you how to create your own models, so you are welcome to experiment
+with that if you'd like. And getting some of your own data models
+working will certainly "Exceed Expectations" for this project.
+
+Unfortunately, that's not quite enough to build an application that's
+both flexible and maintainable. To do that, you'll also need a tool to
+manage database migrations (which basically means changes to your
+database schemas). [Alembic](https://alembic.sqlalchemy.org/), which
+was created by the same folks who created SQLAlchemy, is a great tool
+for doing that. But, of course, it has its own learning curve.
+
+One new tool that is on the horizon is
+[SQLModel](https://sqlmodel.tiangolo.com/), written by the same person
+who wrote Fast API. I played around with it a bit this weekend, and
+it's excellent although a little rough around the edges.
+
+The value with SQLModel is that it abstracts both SQLAlchemy and
+Pydantic. This roughly means that you can create a single model that
+can be used both to represent your database table and use the same one
+as a Python type which can be used as a FastAPI type.
+
+Going forward, I think a good stack would be to use SQLModel to build
+your database models and Python types, and then Alembic to handle your
+migrations. If you're going to use the Python/JavaScript stack for
+your capstone project, this might be a good approach.
+
+To start, we'll need to create a `project3` database in our postgres
+instance. To do that, we can open our `init.sh` file and create a new
+database using the same command we used to create the `dvdrental`
+database. Once we do that, we'll need to restart our environment with
+the `--build` argument as above (since the database server will need
+to be recreated).
+
+## CRUD Operations
+
+Since we're not building our own data models, we'll use the generated
+models for the dvdrental database. We've seen how we can create an API
+endpoint for the view that reads content from the database. But how do
+we change it?
+
+Most data models support the basic CRUD (Create, Read, Update, Delete)
+operations. Those map fairly nicely to HTTP verbs (Post, Get, Update,
+Delete), and that mapping is a crucial component of a REST application
+architecture. So how do we do we implement some of these other CRUD
+operations via HTTP verbs?
+
+(More coming soon.)
