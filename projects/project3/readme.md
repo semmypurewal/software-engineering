@@ -663,13 +663,6 @@ your database models and Python types, and then Alembic to handle your
 migrations. If you're going to use the Python/JavaScript stack for
 your capstone project, this might be a good approach.
 
-To start, we'll need to create a `project3` database in our postgres
-instance. To do that, we can open our `init.sh` file and create a new
-database using the same command we used to create the `dvdrental`
-database. Once we do that, we'll need to restart our environment with
-the `--build` argument as above (since the database server will need
-to be recreated).
-
 ## CRUD Operations
 
 Since we're not building our own data models, we'll use the generated
