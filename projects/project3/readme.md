@@ -676,4 +676,77 @@ Delete), and that mapping is a crucial component of a REST application
 architecture. So how do we do we implement some of these other CRUD
 operations via HTTP verbs?
 
-(More coming soon.)
+### Create an API for Delete
+
+Let's start with the easiest one: Delete. Let's suppose we want to
+delete a film from our `film` table. We can start by setting up a
+delete API call on our `film` route with a specific id.
+
+Inside that controller, we'll want to first fetch the object from the
+database (to confirm it's there) and then delete it. The code to
+delete the object is on the session, and we'll need to commit the
+session after the deletion.
+
+```python
+@app.delete("/api/v1/film/{id}")
+async def api_v1_film_delete(id: int):
+    Film = await auto_models.get("film")
+
+    async with AsyncSession(engine) as session:
+        # TODO: fetch the film from the database here
+        if film:
+            await session.delete(film)
+            await session.commit()
+            return {"ok": True}
+        else:
+            return {"ok": False, "reason": "not found"}
+```
+
+Great, now how can we tell if it works? The easiest way is to use
+curl. By default, curl calls the `GET` HTTP verb.
+
+```
+$ curl localhost:8000/api/v1/film/99
+{"title":"Bringing Hysterical","description":"A Fateful Saga of a A Shark And a Technical Writer who must Find a Woman in A Jet Boat","id":99}
+```
+
+But we can force it to use the `DELETE` HTTP verb with the `-X` argument.
+
+```
+$ curl -X DELETE localhost:8000/api/v1/film/99
+{"ok":true}
+```
+
+We can confirm that worked by trying to delete it again.
+
+```
+$ curl -X DELETE localhost:8000/api/v1/film/99
+{"ok":false,"reason":"not found"}
+```
+
+### Wire it Up to the View
+
+Now we'll wire it up to our view by adding a delete button. You can
+review our previous Poker labs to refresh your memory on how to add a
+button in React.
+
+When the button is clicked, we'll want to do an fetch, but use the
+HTTP "DELETE" verb instead of the default "GET", just like we did with
+curl. It turns out that's fairly easy, and you can ask Chat GPT for an
+example to get you started.
+
+Once you have delete working, let's make a commit and a PR.
+
+### Other CRUD Operations
+
+At this stage, you have "met expectations" for the project. If you'd
+like to work on it some more, feel free to continue.
+
+Once we have delete working, the goal is to get the other two CRUD
+operations working: Create (POST) and Update (PATCH) or Update (PUT).
+
+To do this, you'll need to set up a route that presents a form to the
+user that can be used to create a DVD.
+
+Getting either Create or Update working will result in an Exceeds
+Expectations for the project.
