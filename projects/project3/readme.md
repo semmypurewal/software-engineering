@@ -671,7 +671,7 @@ endpoint for the view that reads content from the database. But how do
 we change it?
 
 Most data models support the basic CRUD (Create, Read, Update, Delete)
-operations. Those map fairly nicely to HTTP verbs (Post, Get, Update,
+operations. Those map fairly nicely to HTTP verbs (Post, Get, Put/Patch,
 Delete), and that mapping is a crucial component of a REST application
 architecture. So how do we do we implement some of these other CRUD
 operations via HTTP verbs?
