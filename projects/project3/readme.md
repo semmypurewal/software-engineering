@@ -210,7 +210,7 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - ./app
+      - .:/app
 ```
 
 Now when we run `docker compose up` as above, we'll see our container
