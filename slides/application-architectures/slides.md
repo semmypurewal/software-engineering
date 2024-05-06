@@ -140,20 +140,23 @@ async def film(id: int):
 ---
 ## Model-View-Controller
 <img src="./model-view-controller-light-blue.png" alt="drawing" width="700"/>
+
 ---
 ## Model-View-Controller
 Roughly speaking, in our architecture:
 - Model - SQLAlchemy
 - View - HTML/CSS/JavaScript
 - Controller - Fast API Route
+
 ---
 ## Model-View-Controller
 - Commonly, MVC implies server-side rendering
 - The view renders a template with data, instead of fetching it from an API
+
 ---
 ## Model-View-Controller
 Mako Templates
-```
+```html
 <html lang="en">
 <head>...</head>
 <body>
@@ -166,6 +169,7 @@ Mako Templates
 </body>
 </html>
 ```
+
 ---
 ## Model-View-Controller
 ```python
@@ -189,11 +193,13 @@ Frameworks that support MVC:
 - Django (Python)
 - Rails (Ruby)
 - Laravel (PHP)
+
 ---
 ## Single Page Applications
 - Server returns a UI bundle
 - All routing happens on the client
 - Client fetches data via API calls
+
 ---
 ## Single Page Applications
 Frameworks that support SPAs:
