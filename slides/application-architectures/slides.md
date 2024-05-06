@@ -97,7 +97,7 @@ async def get_film_by_id():
 ## Fast API and REST
 
 Get a film
-```
+```python
 @app.get("/film/{id}")
 async def film(id: int):
     film = await get_film_by_id(id)
@@ -110,7 +110,7 @@ async def film(id: int):
         raise HTTPException(
           status_code=404, detail="film not found"
         )
-
+```
 
 ---
 ## Fast API and REST
